@@ -1,0 +1,50 @@
+# GEMCurator-AI Configuration
+# All paths are relative to project root unless absolute
+
+project:
+  name: "GEMCurator-AI"
+  version: "0.1.0"
+  description: "Reaction-level evidence audit and AI-assisted curation tool for GEM models"
+
+# Input model
+model:
+  path: "../rpalustris-gem/models/iRpa_curated.xml"
+  format: "sbml"  # sbml | json | yaml
+
+# Output directories
+output:
+  base_dir: "output"
+  evidence_table: "output/evidence_inventory.csv"
+  qaqc_report: "output/qaqc_report.csv"
+  ai_suggestions: "output/ai_suggestions.csv"
+
+# Module settings
+modules:
+  evidence_extractor:
+    # Which annotation fields to extract
+    extract_gpr: true
+    extract_sbo: true
+    extract_notes: true
+    extract_miriam: true
+    extract_subsystem: true
+
+  qaqc:
+    # Confidence scoring thresholds
+    min_confidence: 0.3
+    require_gpr: true
+    require_evidence_code: false
+    # Confidence score weights (must sum to 1.0)
+    weights:
+      has_gpr: 0.35
+      mass_balanced: 0.20
+      charge_balanced: 0.10
+      not_blocked: 0.15
+      no_dead_end: 0.10
+      has_annotations: 0.10
+
+  ai_review:
+    # AI is advisory only - never auto-modifies model
+    provider: "openai"  # openai | anthropic | local
+    model: "gpt-4o"
+    max_reactions_per_batch: 20
+    temperature: 0.2

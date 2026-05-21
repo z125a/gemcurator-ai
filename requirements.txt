@@ -1,0 +1,7 @@
+cobra>=0.29.0
+pandas>=2.0
+numpy>=1.24
+pyyaml>=6.0
+pytest>=7.0
+tqdm>=4.65
+requests>=2.28
